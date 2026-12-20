@@ -84,6 +84,7 @@ export default function Dashboard({ transactions, onEdit, onDelete }) {
     });
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
   }, [expenseTransactions]);
+  const highestExpense = categoryExpenses[0] || null;
 
   const maxMonthly = Math.max(...monthlyExpenses.values, 0) || 1;
   const maxCategory = Math.max(...categoryExpenses.map(([, v]) => v), 0) || 1;
@@ -138,6 +139,18 @@ export default function Dashboard({ transactions, onEdit, onDelete }) {
           <div className="card-value">{count}</div>
           <div className="card-sub">All time</div>
         </div>
+        <div className="card expense-card">
+  <div className="card-header">
+    <span className="card-label">Highest Expense</span>
+    <div className="card-icon">🏆</div>
+  </div>
+  <div className="card-value">
+    {highestExpense ? formatMoney(highestExpense[1]) : 'Rs. 0'}
+  </div>
+  <div className="card-sub">
+    {highestExpense ? highestExpense[0] : 'No expenses yet'}
+  </div>
+</div>
       </div>
 
       <div className="section animate-fade-up" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
